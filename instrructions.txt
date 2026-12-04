@@ -1,7 +1,0 @@
-1. select the folder: 
-       cd /d "E:\1. ML_class\Config_of PINN\PINN_supervised_9"
-Make sure all data (.mat files), dataset_labels_new.csv, lamb_pinn_inverse.py, make_synthetic_wavefields.py, make_figures.py, csv file with name of dataset (in this case the 
-file name is test_label_pristine.csv)
-
-2. Run the testing files: 
-       python lamb_pinn_inverse.py --manifest test_labels_pristine.csv --data-dir . --out test_results.csv --ls --plot-dir figs_test
