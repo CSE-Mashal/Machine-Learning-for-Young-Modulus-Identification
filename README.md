@@ -1,45 +1,126 @@
-# Machine Learning-Simulated Lamb Waves and PINN/CNN to Predict Young Modulus 
-
-
-**Simulated Lamb-Wave Young’s Modulus Identification Using CNNs and PINNs**
+## A Dispersion-Domain Physics-Informed Neural Network for Joint Estimation of Young's Modulus and Plate Thickness from a Single Lamb-Wave Wavefield
 
 ## Group Info
 
-- Mashal Shami
-  - Email: [mmshami@email.sc.edu](mailto:YOUR_EMAIL@email.sc.ed)
-- Jannatul Ferdausi
-  - Email: [FERDAUSI@email.sc.edu](mailto:JANATUL_EMAIL@email.sc.edu)
+- Mst Jannatul Ferdausi  
+  - Email: [ferdausi@email.sc.edu]
+- Mashal Shami  
+  - Email: [mmshami@email.sc.edu]
 
 ## Project Summary/Abstract
 
-This project uses simulated Lamb-wave signals to predict Young’s modulus, which measures how stiff a material is. We generate pristine plate wave data in MATLAB at different Young’s modulus values, then use machine-learning models to predict the modulus of an unknown signal. We will compare a regular Convolutional Neural Network (CNN) with a Physics-Informed Neural Network (PINN). The project will show whether adding physics constraints improves material-property prediction.
+This project estimates a plate's Young's modulus and thickness from one simulated Lamb-wave wavefield. The wavefield is converted into a frequency-wavenumber spectrum, where the S0 and A0 Lamb-wave modes appear as curves. Two small neural networks fit those curves while also following the Rayleigh-Lamb physics equations. The final method estimates both stiffness and thickness accurately when both modes are present, while correctly flagging thickness as unreliable when the A0 mode is missing.
 
 ## Problem Description
 
-- **Problem description:** Engineers need ways to estimate material properties without breaking or cutting the material. Our goal is to predict Young’s modulus from simulated Lamb-wave signals measured from a pristine 1 mm plate.
+Lamb waves can be used to inspect a material without cutting or damaging it. However, estimating both material stiffness and plate thickness from a wave measurement is difficult because the two properties affect the wave pattern together.
 
-- **Motivation**
-  - Lamb waves can be used for non-destructive material testing.
-  - Young’s modulus is an important property for understanding material stiffness.
-  - Comparing a CNN and PINN helps us study whether physics improves machine-learning predictions.
+### Motivation
 
-- **Challenges**
-  - Waveform signals are noisy and can look similar for different modulus values.
-  - The PINN must balance data loss with PDE and boundary-condition losses.
-  - Models may predict poorly for values near the edges of the training range.
+- Non-destructive testing can help inspect plates used in engineering structures without damaging them.
+- Stiffness and thickness both affect how Lamb waves travel through a plate.
+- A physics-informed method can use known wave physics instead of relying only on a large labeled training dataset.
+
+### Challenges
+
+- The original time-space wavefield is highly oscillatory and difficult to fit directly.
+- The S0 and A0 modes must be separated from noisy frequency-wavenumber data.
+- Thickness cannot be estimated reliably when the A0 mode is not visible.
 
 ## Contribution
 
 ### [`Replication of existing work`], [`Extension of existing work`]
 
-We use the ideas from Mehtaj and Banerjee [2] to explore physics-informed machine learning for guided-wave propagation. We also use the general PINN method described by Raissi et al. [1].
+This project uses Rayleigh-Lamb wave physics and physics-informed neural networks for an inverse material-property estimation problem. Our main contribution is applying the method in the dispersion domain instead of directly modeling the full time-space wavefield.
 
-Our project extends this work by:
+- We extract S0 and A0 dispersion ridges from simulated Lamb-wave data.
+- We jointly estimate Young's modulus and plate thickness using two small neural networks and the Rayleigh-Lamb equations.
+- We test the method on noisy synthetic and independent analytical wavefields, including a case where thickness is correctly identified as unreliable because the A0 mode is absent.
 
-- Creating a MATLAB-generated dataset of pristine Lamb-wave signals with different Young’s modulus values.
-- Comparing a data-driven CNN baseline with a PINN on the same modulus-prediction problem.
-- Testing both models on held-out unknown modulus values and reporting prediction error, CNN RMSE, and PINN PDE loss.
+## Dependencies
+
+- Python 3.11 or newer
+- NumPy
+- SciPy
+- Matplotlib
+- uv
+
+## Directory Structure
+
+```text
+.
+├── final project code and data/
+│   ├── lamb_pinn_inverse.py
+│   ├── make_figures.py
+│   ├── make_synthetic_wavefields.py
+│   ├── dataset_labels_new.csv
+│   ├── test_labels_pristine.csv
+│   ├── test_results.csv
+│   └── *.mat
+├── presentations/
+│   ├── Initial Project Proposal Presentation.pdf
+│   ├── Partial Results Presentation.pdf
+│   └── Final Presentation.pdf
+├── README.md
+├── references.bib
+├── run.py
+├── result.py
+├── pyproject.toml
+└── uv.lock
+```
+
+## How to Run
+
+Clone the repository:
+
+```bash
+git clone https://github.com/CSE-Mashal/Machine-Learning-for-Young-Modulus-Identification.git
+cd Machine-Learning-for-Young-Modulus-Identification
+```
+
+Install the required packages:
+
+```bash
+uv sync
+```
+
+Run the final test cases:
+
+```bash
+python run.py
+```
+
+This runs the dispersion-domain PINN on the wavefields listed in `test_labels_pristine.csv`. It saves predicted Young's modulus and thickness values in:
+
+```text
+final project code and data/test_results.csv
+```
+
+It also saves frequency-wavenumber plots in:
+
+```text
+final project code and data/figs_test/
+```
+
+Generate result figures:
+
+```bash
+python result.py
+```
+
+## Project Materials
+
+- [Final project code and data](./final%20project%20code%20and%20data/)
+- [Presentation PDFs](./presentations/)
+- [Final video presentation](https://youtu.be/FYg7zqOakDI)
+- [References](./references.bib)
+
+## Demo
+
+The final video presentation demonstrates the project goal, the dispersion-domain PINN method, the wavefield data, and the final Young's modulus and thickness estimates.
+
+[Watch the project video on YouTube](https://youtu.be/FYg7zqOakDI)
 
 ## References
 
-See [`references.bib`](references.bib) for BibTeX entries.
+All BibTeX references used in this project are available in [references.bib](./references.bib).
